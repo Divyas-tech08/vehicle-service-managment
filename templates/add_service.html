@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Service</title>
+</head>
+<body>
+
+<h1>Add Service</h1>
+
+<form action="/save_service" method="POST">
+
+    <input type="number"
+           name="vehicle_id"
+           placeholder="Vehicle ID"
+           required>
+
+    <br><br>
+
+    <input type="text"
+           name="service_type"
+           placeholder="Service Type"
+           required>
+
+    <br><br>
+
+    <input type="date"
+           name="service_date"
+           required>
+
+    <br><br>
+
+    <select name="service_status">
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Add Service
+    </button>
+
+</form>
+
+</body>
+</html>

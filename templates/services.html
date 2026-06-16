@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Services</title>
+</head>
+<body>
+
+<h1>Service Records</h1>
+
+<table border="1">
+
+<tr>
+    <th>Service ID</th>
+    <th>Vehicle ID</th>
+    <th>Service Type</th>
+    <th>Service Date</th>
+    <th>Status</th>
+</tr>
+
+{% for service in services %}
+
+<tr>
+    <td>{{ service[0] }}</td>
+    <td>{{ service[1] }}</td>
+    <td>{{ service[2] }}</td>
+    <td>{{ service[3] }}</td>
+    <td>{{ service[4] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
