@@ -2,45 +2,102 @@
 <html>
 <head>
     <title>Add Service</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .form-container{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .form-container input,
+        .form-container select{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            box-sizing:border-box;
+        }
+
+        .form-container button{
+            width:100%;
+            padding:12px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .form-container button:hover{
+            background:#1d4ed8;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+    </style>
+
 </head>
 <body>
 
-<h1>Add Service</h1>
+<div class="navbar">
+    <h1>🚗 Vehicle Service Management System</h1>
+</div>
 
-<form action="/save_service" method="POST">
+<div class="form-container">
 
-    <input type="number"
-           name="vehicle_id"
-           placeholder="Vehicle ID"
-           required>
+    <h2>Add Service</h2>
 
-    <br><br>
+    <form action="/save_service" method="POST">
 
-    <input type="text"
-           name="service_type"
-           placeholder="Service Type"
-           required>
+        <input type="number"
+               name="vehicle_id"
+               placeholder="Vehicle ID"
+               required>
 
-    <br><br>
+        <input type="text"
+               name="service_type"
+               placeholder="Service Type"
+               required>
 
-    <input type="date"
-           name="service_date"
-           required>
+        <input type="date"
+               name="service_date"
+               required>
 
-    <br><br>
+        <select name="service_status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
 
-    <select name="service_status">
-        <option value="Pending">Pending</option>
-        <option value="Completed">Completed</option>
-    </select>
+        <button type="submit">
+            Add Service
+        </button>
 
-    <br><br>
+    </form>
 
-    <button type="submit">
-        Add Service
-    </button>
+    <a href="/" class="back-btn">
+        ← Back to Dashboard
+    </a>
 
-</form>
+</div>
 
 </body>
 </html>

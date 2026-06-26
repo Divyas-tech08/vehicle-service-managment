@@ -2,34 +2,94 @@
 <html>
 <head>
     <title>Services</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .table-container{
+            width:90%;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f5f5f5;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+    </style>
+
 </head>
 <body>
 
-<h1>Service Records</h1>
+<div class="navbar">
+    <h1>🚗 Vehicle Service Management System</h1>
+</div>
 
-<table border="1">
+<div class="table-container">
 
-<tr>
-    <th>Service ID</th>
-    <th>Vehicle ID</th>
-    <th>Service Type</th>
-    <th>Service Date</th>
-    <th>Status</th>
-</tr>
+    <h2>Service Records</h2>
 
-{% for service in services %}
+    <table>
 
-<tr>
-    <td>{{ service[0] }}</td>
-    <td>{{ service[1] }}</td>
-    <td>{{ service[2] }}</td>
-    <td>{{ service[3] }}</td>
-    <td>{{ service[4] }}</td>
-</tr>
+        <tr>
+            <th>Service ID</th>
+            <th>Vehicle ID</th>
+            <th>Service Type</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
 
-{% endfor %}
+        {% for service in services %}
 
-</table>
+        <tr>
+            <td>{{ service[0] }}</td>
+            <td>{{ service[1] }}</td>
+            <td>{{ service[2] }}</td>
+            <td>{{ service[3] }}</td>
+            <td>{{ service[4] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
 
 </body>
 </html>

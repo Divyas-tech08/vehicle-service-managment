@@ -2,25 +2,50 @@
 <html>
 <head>
     <title>Vehicle Service Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-    <h1>Add Customer</h1>
+<div class="navbar">
+    <h1>🚗 Vehicle Service Management System</h1>
+</div>
 
-    <form action="/add_customer" method="POST">
 
-        <input type="text" name="customer_name" placeholder="Customer Name" required>
-        <br><br>
+<div class="container">
 
-        <input type="text" name="phone_number" placeholder="Phone Number" required>
-        <br><br>
+    <div class="card">
+        <h3>Add Customer</h3>
+        <a href="/add_customer_page">Open</a>
+    </div>
 
-        <input type="text" name="address" placeholder="Address" required>
-        <br><br>
+    <div class="card">
+        <h3>View Customers</h3>
+        <a href="/customers">Open</a>
+    </div>
 
-        <button type="submit">Add Customer</button>
+    <div class="card">
+        <h3>Add Vehicle</h3>
+        <a href="/add_vehicle">Open</a>
+    </div>
 
-    </form>
+    <div class="card">
+        <h3>Add Service</h3>
+        <a href="/add_service">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>View Services</h3>
+        <a href="/services">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>Search Vehicle</h3>
+        <a href="/search">Open</a>
+    </div>
+
+</div>
 
 </body>
 </html>

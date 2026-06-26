@@ -2,32 +2,92 @@
 <html>
 <head>
     <title>Customers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .table-container{
+            width:90%;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f5f5f5;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+    </style>
+
 </head>
 <body>
 
-<h1>Customer List</h1>
+<div class="navbar">
+    <h1>🚗 Vehicle Service Management System</h1>
+</div>
 
-<table border="1">
+<div class="table-container">
 
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Phone</th>
-    <th>Address</th>
-</tr>
+    <h2>Customer List</h2>
 
-{% for customer in customers %}
+    <table>
 
-<tr>
-    <td>{{ customer[0] }}</td>
-    <td>{{ customer[1] }}</td>
-    <td>{{ customer[2] }}</td>
-    <td>{{ customer[3] }}</td>
-</tr>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+        </tr>
 
-{% endfor %}
+        {% for customer in customers %}
 
-</table>
+        <tr>
+            <td>{{ customer[0] }}</td>
+            <td>{{ customer[1] }}</td>
+            <td>{{ customer[2] }}</td>
+            <td>{{ customer[3] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
 
 </body>
 </html>
